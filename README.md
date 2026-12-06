@@ -1,0 +1,27 @@
+# ssh.plus
+
+`ssh.plus` 是一款基于 Qt 6 QML、C++20、`libssh`、`libghostty-vt` 与 `libsodium` 静态构建的跨平台原生 SSH 终端客户端，支持 Windows、macOS 与 Linux。
+
+## 核心特性
+
+* **原生轻量与 GPU 渲染。** 基于 `libghostty-vt` 状态机与 Qt 6 RHI 字形图集渲染，支持真彩色、分屏重排、中文输入法内联预编辑与高分屏整数物理像素对齐。
+* **单连接多路复用生产力。** 一次认证同时驱动交互式终端、抗队头阻塞动态限速 SFTP 面板、受控本地编辑自动回传与探测式免 Agent 远程资源监控。
+* **`~/.ssh/config` 全系统无冲突互通。** 通过隔离 `Include` 托管同步主机与原子受限权限私钥，本机外部 `ssh`、`git` 与 VS Code Remote-SSH 即刻互通且不覆盖手写配置。
+* **零知识端到端加密云同步。** 客户端本地全部功能永久免登录免费；可选云同步在本地经 `Argon2id` 与绑定完整上下文 `AAD` 的 `XChaCha20-Poly1305` 加密后上传，支持 30 天历史快照回滚与设备吊销密钥轮换。
+
+## 文档索引
+
+* 产品与技术架构蓝图：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+* 里程碑排期与逐 PR 验收计划：[docs/PLAN.md](docs/PLAN.md)
+* 子系统设计契约：[docs/subsystems/README.md](docs/subsystems/README.md)
+* 编码与对抗审查标准：[docs/code-standards.md](docs/code-standards.md)
+* 社区反馈与安全规范：[docs/contributors.md](docs/contributors.md)
+* 历史踩坑与免疫账本：[LESSONS.md](LESSONS.md)
+
+## 社区反馈
+
+本仓库仅限维护者与内部流水线创建 Pull Request。提交缺陷报告或功能建议请直接新建 GitHub Issue，详情参阅 [docs/contributors.md](docs/contributors.md)。
+
+## 开源协议
+
+本仓库客户端源码采用 [GPL-3.0-only](LICENSE) 协议开源。

@@ -1,0 +1,54 @@
+# Build directories and artifacts
+build/
+build-*/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+Makefile
+*.ninja
+.ninja_*
+
+# Compiled binaries and objects
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.app/
+*.dmg
+*.msix
+*.appx
+*.tgz
+*.zip
+
+# Qt generated files
+*.qmlc
+*.jsc
+*.qsb
+qrc_*.cpp
+moc_*.cpp
+*.moc
+ui_*.h
+.qt/
+.rcc/
+
+# IDE and local agent state
+.vs/
+.vscode/
+.idea/
+.serena/
+*.user
+*.suo
+*.DS_Store
+Thumbs.db
