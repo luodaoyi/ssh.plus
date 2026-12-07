@@ -1,0 +1,42 @@
+# Third-Party Software Notices
+
+`ssh.plus` is licensed under `GPL-3.0-only` and statically links or incorporates the following third-party open-source components via `sshplus-deps`.
+
+## 1. Qt 6 (`qtbase`, `qtshadertools`, `qtdeclarative`, `qtsvg`)
+
+* License: `LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only`
+* Source: https://code.qt.io/cgit/qt/
+
+## 2. `libssh`
+
+* License: `LGPL-2.1-or-later` (`src/sk_usbhid.c` under `LGPL-2.1-only`)
+* Source: https://git.libssh.org/projects/libssh.git
+
+## 3. OpenSSL 3
+
+* License: `Apache-2.0`
+* Source: https://github.com/openssl/openssl
+* Attribution: This product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit.
+
+## 4. `libsodium`
+
+* License: `ISC`
+* Source: https://github.com/jedisct1/libsodium
+
+## 5. `libghostty-vt` and Bundled Dependencies
+
+* `libghostty-vt`: `MIT`, https://github.com/ghostty-org/ghostty
+* `highway`: `Apache-2.0 OR BSD-3-Clause`
+* `simdutf`: `Apache-2.0 OR MIT`
+* `wuffs`: `Apache-2.0 OR MIT`
+* `uucode`: `MIT AND Unicode-3.0`
+
+## 6. `zlib`
+
+* License: `Zlib`
+* Source: https://github.com/madler/zlib
+
+## 7. `zstd`
+
+* License: `BSD-3-Clause`
+* Source: https://github.com/facebook/zstd

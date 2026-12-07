@@ -6,9 +6,9 @@
 
 | 子系统 | 规划路径 | 核心职责与安全契约 |
 | :--- | :--- | :--- |
-| SSH 会话与多路复用池 | `src/ssh/` | 基于链接 `libcrypto` 的 `libssh` 管理连接、多级 `ProxyJump` 认证回调、逐跳异步 `known_hosts` 指纹校验、Windows 命名管道 Agent 与 Pageant `WM_COPYDATA` 桥接、单会话专属工作线程调度、`MaxSessions 1` 降级及本地 `ConPTY` 与 `forkpty` 抽象。 |
-| 终端仿真与 GPU 渲染 | `src/terminal/` | 封装 Zig `0.17.1+` 静态编译的 `libghostty-vt` C ABI；基于 Qt 6 RHI `QQuickItem` 实现整数物理像素对齐渲染、中文输入法内联预编辑与光标跟随；强制校验 `OSC 7` 主机名一致，限制 `OSC 52` 为只写并硬性禁用剪贴板读取。 |
-| 联动 SFTP 与受控编辑回传 | `src/sftp/` | 远程文件浏览、感知终端按键的动态限速传输队列，在活跃打字期限制在途 `32 KiB` 至 `64 KiB`；双击仅拉起用户显式指定的文本编辑器而严禁调系统默认关联，监听隔离父目录处理原子重命名保存，拦截 `0` 字节截断竞态、校验远端 `mtime` 冲突并保留远端符号链接与权限位。 |
+| SSH 会话与多路复用池 | `src/ssh/` | 基于链接 `libcrypto` 的 `libssh` 管理连接、多级 `ProxyJump` 认证回调、逐跳异步 `known_hosts` 指纹校验、Windows 命名管道 Agent 与 Pageant `WM_COPYDATA` 桥接、单会话专属工作线程调度、点击端口动态拉起临时 `direct-tcpip` 本地转发、`MaxSessions 1` 降级及本地 `ConPTY` 与 `forkpty` 抽象。 |
+| 终端仿真与 GPU 渲染 | `src/terminal/` | 封装 Zig `0.17.1+` 静态编译的 `libghostty-vt` C ABI；基于 Qt 6 RHI `QQuickItem` 实现整数物理像素对齐渲染、中文输入法内联预编辑与光标跟随；支持本地回环端口与文件路径行号点击识别、图片剪贴板粘贴分流至 SFTP 及零远端服务端依赖的纯客户端轻量 `OSC 7501` 状态解析与纯文本消息清洗；强制校验 `OSC 7` 主机名一致，限制 `OSC 52` 为只写并硬性禁用剪贴板读取。 |
+| 联动 SFTP 与受控编辑回传 | `src/sftp/` | 远程文件浏览、感知终端按键的动态限速传输队列，在活跃打字期限制在途 `32 KiB` 至 `64 KiB`；支持将本机图片剪贴板上传至远端 `/tmp/sshplus-paste-*.png` 且设 `0600` 权限并返回路径；双击或终端点击路径行号仅拉起用户显式指定的文本编辑器并跳转行号而严禁调系统默认关联，监听隔离父目录处理原子重命名保存，拦截 `0` 字节截断竞态、校验远端 `mtime` 冲突并保留远端符号链接与权限位。 |
 | 免 Agent 远程资源监控 | `src/monitor/` | 开启前先探测远端内核与工具链能力，仅在兼容的 Linux、macOS 与 BSD 主机采集 CPU、内存、磁盘与网速；遇到网络交换机、Windows SSH 服务端、受限容器或堡垒机菜单时自动停用轮询，防止刷爆审计告警。 |
 | `~/.ssh/config` 无冲突桥接 | `src/config/` | 非破坏性解析用户主 `~/.ssh/config`，含 Windows 通配符展开与 UTF-8 BOM 处理，跳过与主文件显式 `Host` 重名的同步项并在首行注入带引号的 `Include "~/.ssh/ssh.plus/config"`；检测 Windows `HOME` 与 `FOLDERID_Profile` 分裂；使用 `CreateFileW` 受保护 DACL 或 Unix `0600` 原子落盘私钥。 |
 | 零知识加密保险库 | `src/crypto/` | 基于 `libsodium` 实现版本化参数 `Argon2id`，兼顾移动端 `50 MB` 内存上限与防降级下限；实现绑定完整上下文 `AAD` 的 `XChaCha20-Poly1305` 加解密、支持设备吊销轮换的 `key_epoch` 机制，以及高敏密钥按次生物识别或口令门控解锁。 |

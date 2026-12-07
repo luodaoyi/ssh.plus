@@ -13,9 +13,13 @@
 
 * 产品与技术架构蓝图：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 * 里程碑排期与逐 PR 验收计划：[docs/PLAN.md](docs/PLAN.md)
+* 零知识同步协议与二进制规范：[docs/SYNC_PROTOCOL.md](docs/SYNC_PROTOCOL.md)
+* 前端视觉与交互基线规范：[docs/UI_SPEC.md](docs/UI_SPEC.md)
 * 子系统设计契约：[docs/subsystems/README.md](docs/subsystems/README.md)
 * 编码与对抗审查标准：[docs/code-standards.md](docs/code-standards.md)
 * 社区反馈与安全规范：[docs/contributors.md](docs/contributors.md)
+* 漏洞私密披露策略：[SECURITY.md](SECURITY.md)
+* 第三方开源组件声明：[THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)
 * 历史踩坑与免疫账本：[LESSONS.md](LESSONS.md)
 
 ## 社区反馈

@@ -137,8 +137,8 @@ flowchart LR
 
 * [ ] **依赖前置**：`PR-06`，由 Codex 执行，属人工审批与交互审查门禁项。
 * [ ] **触及文件**：`src/terminal/`、`src/shaders/`、`tests/test_terminal_vt.cpp`、`docs/subsystems/terminal.md`。
-* [ ] **单一变更与可见结果**：封装 `libghostty-vt` 脏行迭代、回滚重排、真彩色与 Mode 2026 防闪同步渲染，实现 `TerminalQuickItem` RHI 字形图集绘制、`effectiveDevicePixelRatio()` 整数物理像素对齐、中文拼音内联预编辑与 `ImCursorRectangle` 跟随、`OSC 7` 主机名匹配过滤及 `OSC 52` 禁读只写控制。
-* [ ] **Unit 验证**：向终端写入恶意 `OSC 52;c;?` 查询序列断言输出流零响应字节；写入异机主机名的 `OSC 7` 断言目录变更信号不触发；缩放列宽验证折行重排正确。
+* [ ] **单一变更与可见结果**：封装 `libghostty-vt` 脏行迭代、回滚重排、真彩色与 Mode 2026 防闪同步渲染，实现 `TerminalQuickItem` RHI 字形图集绘制、`effectiveDevicePixelRatio()` 整数物理像素对齐、中文拼音内联预编辑与 `ImCursorRectangle` 跟随、`localhost:PORT` 与路径行号点击命中识别、图片剪贴板粘贴分流信号、零远端依赖的纯客户端轻量 `OSC 7501` 状态解析及纯文本清洗、`OSC 7` 主机名匹配过滤及 `OSC 52` 禁读只写控制。
+* [ ] **Unit 验证**：向终端写入恶意 `OSC 52;c;?` 查询序列断言输出流零响应字节；写入异机主机名的 `OSC 7` 断言目录变更信号不触发；写入 `OSC 7501` `working`、`blocked`、`done` 与 `failed` 序列断言状态信号与纯文本清洗正确；缩放列宽验证折行重排正确。
 * [ ] **Live 验证**：在 Windows `150%` 缩放与 macOS Retina 下启动真实交互窗口，运行 `vim`、`tmux`、`btop` 并用系统中文输入法连续输入中文词组，核验框线闭合无断裂且候选词框紧贴光标。
 * [ ] **Perf 验证**：指标为持续灌入 `100 MiB` `seq` 彩色文本流时的吞吐率与帧时间；测量 `PR-04` 空窗口帧时间基线后运行基准探针；失败红线为吞吐低于 `80 MiB/s` 或渲染线程帧时间 P95 超过 `16.6 ms`。
 
@@ -146,7 +146,7 @@ flowchart LR
 
 * [ ] **依赖前置**：`PR-06`，由 Codex 执行，属 `hold:human-signoff` 人工审批门禁项。
 * [ ] **触及文件**：`src/ssh/`、`src/pty/`、`tests/test_ssh_session.cpp`、`docs/subsystems/ssh-session.md`。
-* [ ] **单一变更与可见结果**：实现每 `ssh_session` 独立工作线程事件循环、多级 `ProxyJump` 认证回调、逐跳异步挂起 `known_hosts` TOFU 与变更拦截、Windows 命名管道 Agent 超时保护、Pageant `WM_COPYDATA` 桥接、`MaxSessions 1` 自动降级及本地 `ConPTY` 与 `forkpty` 会话。
+* [ ] **单一变更与可见结果**：实现每 `ssh_session` 独立工作线程事件循环、多级 `ProxyJump` 认证回调、逐跳异步挂起 `known_hosts` TOFU 与变更拦截、点击端口触发的临时 `direct-tcpip` 本地转发生命周期管理、Windows 命名管道 Agent 超时保护、Pageant `WM_COPYDATA` 桥接、`MaxSessions 1` 自动降级及本地 `ConPTY` 与 `forkpty` 会话。
 * [ ] **Unit 验证**：针对本地容器化测试 `sshd` 跑通密钥认证、两级 `ProxyJump`、主机公钥变更强拦截及 `MaxSessions 1` 下拒绝第 2 通道而保持第 1 通道不断连测试。
 * [ ] **Live 验证**：在 Windows 真机分别通过系统 `ssh-agent` 服务、Pageant 兼容客户端连接远端测试机，并打开本地 PowerShell `ConPTY` 标签页交互执行命令。
 * [ ] **Perf 验证**：指标为局域网或本机回环 `sshd` 建连首提示符耗时及单会话空闲内存开销；以系统原生 `ssh` 命令耗时为对照基线；失败红线为建连附加开销超过原生 `ssh` `80 ms` 以上或每新增空闲会话内存增长超过 `4 MiB`。
@@ -164,7 +164,7 @@ flowchart LR
 
 * [ ] **依赖前置**：`PR-08`，由 Codex 执行，属 `hold:human-signoff` 人工审批门禁项。
 * [ ] **触及文件**：`src/sftp/`、`tests/test_sftp_pacing_and_edit.cpp`、`docs/subsystems/sftp-sync-edit.md`。
-* [ ] **单一变更与可见结果**：实现复用同一 `ssh_session` 的 SFTP 目录浏览与并发传输队列，在终端按键活跃 `300 ms` 窗口内动态压低在途未确认数据至 `32 KiB` 至 `64 KiB`；实现绑定指定编辑器、监听隔离父目录、防 `0` 字节截断竞态、检查远端 `mtime` 冲突并保留远端符号链接与权限位的本地编辑回传器。
+* [ ] **单一变更与可见结果**：实现复用同一 `ssh_session` 的 SFTP 目录浏览与并发传输队列，在终端按键活跃 `300 ms` 窗口内动态压低在途未确认数据至 `32 KiB` 至 `64 KiB`；支持截图 `Ctrl+V` 自动编码 PNG 上传至远端 `/tmp/sshplus-paste-*.png` 并设 `0600` 权限后回填路径；实现绑定指定编辑器并支持路径行号直达跳转、监听隔离父目录、防 `0` 字节截断竞态、检查远端 `mtime` 冲突并保留远端符号链接与权限位的本地编辑回传器。
 * [ ] **Unit 验证**：模拟双击 `.js`、`.bat`、`.hta` 与含 `..\` 路径穿越的远端文件，断言零系统默认关联调用且路径穿越被拦截；模拟 Vim 原子重命名保存与记事本截断慢写竞态，断言连续 `5` 次保存均准确监听且 `0` 字节瞬态绝不触发上传。
 * [ ] **Live 验证**：在限速 `10 Mbps` 上行链路上全速上传 `200 MB` 大文件的同时，在同一连接的终端 `vim` 中连续打字编辑，并在本地编辑器修改远端软链接指向的配置文件保存验证远端软链接与 `0600` 权限保持不变。
 * [ ] **Perf 验证**：指标为 `10 Mbps` 上行满载上传期间同连接终端按键回显 RTT 增量，以及空闲时局域网 SFTP 吞吐率；对比无节流时 `>1,500 ms` 卡顿基线；失败红线为打字期间按键附加排队延迟超过 `80 ms` 或空闲局域网传输速率低于 `35 MiB/s`。
@@ -182,7 +182,7 @@ flowchart LR
 
 * [ ] **依赖前置**：`PR-07`、`PR-08`、`PR-09`、`PR-10`、`PR-11`，**严禁交由 Codex，全部由前端视觉模型实现**，属交互审查门禁项。
 * [ ] **触及文件**：`src/ui/`、`tests/tst_workbench_ui.qml`。
-* [ ] **单一变更与可见结果**：完成侧边会话分组树、`Ctrl+K` 快速跳转面板、多标签拖拽与任意行列分屏、联动 SFTP 面板与传输进度抽屉、底部紧凑资源仪表栏、可视化密钥生成与 `ssh-copy-id` 向导、快捷命令片段栏及多终端同步广播输入开关。
+* [ ] **单一变更与可见结果**：完成侧边会话分组树、`Ctrl+K` 快速跳转面板、多标签拖拽与任意行列分屏、`OSC 7501` 标签页与侧边栏任务状态灯、联动 SFTP 面板与传输进度抽屉、底部紧凑资源仪表栏、可视化密钥生成与 `ssh-copy-id` 向导、快捷命令片段栏及多终端同步广播输入开关。
 * [ ] **Unit 验证**：运行 Qt `QuickTest` 自动化驱动开合侧边栏、`Ctrl+K` 搜索过滤、分屏切分关闭与广播输入状态切换，全部用例全绿。
 * [ ] **Live 验证**：通过 `ui-preview.yml` 产出亮色与暗色主题在 `100%`、`150%`、`200%` 缩放下的完整工作台截图，实机开启 4 分屏同步向 4 个终端广播执行命令并拖拽上传下载文件。
 * [ ] **Perf 验证**：指标为开启 8 个活跃标签页加侧边 SFTP 树与底部监控栏时的 UI 帧率及总内存占用；对比 `PR-04` 空窗口基线；失败红线为面板动画低于 `55 fps` 或 8 会话总内存超过 `150 MiB`。

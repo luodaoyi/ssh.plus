@@ -89,7 +89,7 @@ flowchart TD
 
 连接远程主机时，`libssh` 注册 `SSH_OPTIONS_PROXYJUMP_CB_LIST_APPEND` 处理多级跳板认证，并对每一跳及目标机执行异步挂起的 `known_hosts` 指纹校验且兼容 `HashKnownHosts`。认证通过后，单个 `ssh_session` 绑定唯一工作线程按优先级调度逻辑通道：
 
-* **Channel 1 交互式终端 PTY，拥有最高调度优先级。** 字节流送入 `libghostty-vt`，由 `TerminalQuickItem` 基于 Qt RHI 字形图集渲染。控件启用 `ItemAcceptsInputMethod` 实现中文输入法双宽预编辑串内联绘制与 `Qt::ImCursorRectangle` 候选框跟随，并按 `effectiveDevicePixelRatio()` 将字符单元对齐至整数物理像素，消除 Windows `125%` 与 `150%` 缩放下的文字发虚与框线断裂。`OSC 52` 默认仅允许远端写入剪贴板并彻底禁用读取查询 `?`，防止恶意服务器日志窃取本机剪贴板口令。
+* **Channel 1 交互式终端 PTY，拥有最高调度优先级。** 字节流送入 `libghostty-vt`，由 `TerminalQuickItem` 基于 Qt RHI 字形图集渲染。控件启用 `ItemAcceptsInputMethod` 实现中文输入法双宽预编辑串内联绘制与 `Qt::ImCursorRectangle` 候选框跟随，并按 `effectiveDevicePixelRatio()` 将字符单元对齐至整数物理像素，消除 Windows `125%` 与 `150%` 缩放下的文字发虚与框线断裂。`OSC 52` 默认仅允许远端写入剪贴板并彻底禁用读取查询 `?`，防止恶意服务器日志窃取本机剪贴板口令。同时支持截图 `Ctrl+V` 直贴、终端高亮点击与轻量任务状态感知：粘贴检测到本机剪贴板为图片时自动编码为 PNG 并经既有 SFTP 通道写入远端 `/tmp/sshplus-paste-<随机串>.png` 且设 `0600` 权限后将路径以括号粘贴输入终端；按住 `Ctrl/Cmd` 点击终端输出的 `localhost:PORT` 地址时，直接在当前已认证 `ssh_session` 上动态建立临时 `direct-tcpip` 本地端口转发并唤起本机浏览器，标签关闭自动回收端口；按住 `Ctrl/Cmd` 点击终端输出的远端文件路径或行号时，直接定位左侧 SFTP 或通过用户显式绑定的文本编辑器打开并跳转行号，严禁调用系统默认文件关联；纯客户端轻量解析 `OSC 7501` 程序状态协议，零远端服务端依赖，将远端工具或 Claude Code、Codex、Pi 等 Agent 上报的 `working`、`blocked`、`done` 与 `failed` 状态映射为标签页与侧边栏状态灯及可选桌面提醒，所有状态文本均做纯文本清洗防富文本或控制符注入。
 * **Channel 2 联动 SFTP 与受控本地编辑。**
   * **抗队头阻塞动态限速。** 当检测到 Channel 1 在最近 `300 ms` 内有键盘输入时，发送调度器将 SFTP 在途未确认字节上限压低至 `32 KiB` 至 `64 KiB`，消除单 TCP 缓冲区排队造成的秒级打字卡顿；终端空闲后自动放开至 `2 MiB` 窗口跑满带宽，并对密钥认证主机提供可选独立 SFTP 连接开关。
   * **安全目录跟随。** 捕获 `OSC 7` 时强制比对上报主机名与当前会话目标主机一致，忽略在终端内再次执行 `ssh` 或 `docker exec` 进入内层容器后发出的异机路径，防止误改外层宿主机同名文件；针对默认不发 `OSC 7` 的原生 Ubuntu、Debian 与 RHEL 主机，提供一键注入 Shell 提示符钩子或按需 SFTP 工作目录同步。
