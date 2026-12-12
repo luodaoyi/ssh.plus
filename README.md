@@ -12,6 +12,7 @@
 ## 文档索引
 
 * 产品与技术架构蓝图：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+* 本地客户端运行契约与验收场景：[docs/subsystems/local-client.md](docs/subsystems/local-client.md)
 * 里程碑排期与逐 PR 验收计划：[docs/PLAN.md](docs/PLAN.md)
 * 零知识同步协议与二进制规范：[docs/SYNC_PROTOCOL.md](docs/SYNC_PROTOCOL.md)
 * 前端视觉与交互基线规范：[docs/UI_SPEC.md](docs/UI_SPEC.md)

@@ -4,6 +4,8 @@
 
 ## 子系统清单
 
+跨模块行为见[本地客户端运行契约与验收场景](local-client.md)，包括工作区与连接生命周期、线程归属、背压、终端兼容、编辑恢复、存储迁移与诊断。下表列出各模块的局部职责。
+
 | 子系统 | 规划路径 | 核心职责与安全契约 |
 | :--- | :--- | :--- |
 | SSH 会话与多路复用池 | `src/ssh/` | 基于链接 `libcrypto` 的 `libssh` 管理连接、多级 `ProxyJump` 认证回调、逐跳异步 `known_hosts` 指纹校验、Windows 命名管道 Agent 与 Pageant `WM_COPYDATA` 桥接、单会话专属工作线程调度、点击端口动态拉起临时 `direct-tcpip` 本地转发、`MaxSessions 1` 降级及本地 `ConPTY` 与 `forkpty` 抽象。 |
