@@ -1,0 +1,27 @@
+name: 问题反馈与功能建议
+description: 描述使用场景、出现的问题或期望改进的行为。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索已有 Issue。安全问题请按 [SECURITY.md](https://github.com/luodaoyi/ssh.plus/blob/main/SECURITY.md) 私下报告。请勿公开凭据、主机配置或完整终端记录。
+  - type: textarea
+    id: context
+    attributes:
+      label: 场景与环境
+      description: 说明使用场景。报告故障时请提供系统、架构、版本或提交号。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 操作与实际结果
+      description: 说明操作顺序、复现频率或当前遇到的限制。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true

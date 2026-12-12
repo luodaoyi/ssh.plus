@@ -2,6 +2,19 @@
 
 `ssh.plus` 是一款基于 Qt 6 QML、C++20、`libssh`、`libghostty-vt` 与 `libsodium` 静态构建的跨平台原生 SSH 终端客户端，支持 Windows、macOS 与 Linux。
 
+## 研发入口
+
+当前处于工程规划阶段。下列特性是设计目标，实际交付以 [Releases](https://github.com/luodaoyi/ssh.plus/releases) 为准。
+
+| 阶段 | 交付范围 |
+| --- | --- |
+| [M0 · 工具链与治理](https://github.com/luodaoyi/ssh.plus/milestone/1) | [原生依赖](https://github.com/luodaoyi/ssh.plus/issues/1)、[协作与门禁](https://github.com/luodaoyi/ssh.plus/issues/3)、客户端骨架与发布 |
+| [M1 · 本地客户端](https://github.com/luodaoyi/ssh.plus/milestone/2) | 存储、终端、SSH、配置、SFTP、监控和工作台 |
+| [M2 · 同步与正式发布](https://github.com/luodaoyi/ssh.plus/milestone/3) | 同步、账户、更新与官网 |
+| [M3 · 运维进阶](https://github.com/luodaoyi/ssh.plus/milestone/4) / [M4 · 团队与移动端](https://github.com/luodaoyi/ssh.plus/milestone/5) | 后续规划，具体任务由各阶段 Issue 定义 |
+
+[全部 Epic](https://github.com/luodaoyi/ssh.plus/issues?q=is%3Aissue+label%3Aepic) · [执行任务](https://github.com/luodaoyi/ssh.plus/issues?q=is%3Aissue+label%3Atask) · [Projects](https://github.com/luodaoyi/ssh.plus/projects) · [Wiki](https://github.com/luodaoyi/ssh.plus/wiki)
+
 ## 核心特性
 
 * **原生轻量与 GPU 渲染。** 基于 `libghostty-vt` 状态机与 Qt 6 RHI 字形图集渲染，支持真彩色、分屏重排、中文输入法内联预编辑与高分屏整数物理像素对齐。

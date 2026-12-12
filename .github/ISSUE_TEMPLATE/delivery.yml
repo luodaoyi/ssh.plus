@@ -1,0 +1,25 @@
+name: 工程任务
+description: 定义一个可独立验收的子任务，创建后由维护者关联父 Issue、里程碑与依赖。
+labels: ["task", "state:backlog"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标与边界
+      description: 写明触发条件、当前行为、期望结果、必须保留的行为及排除项。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 交付范围与依赖
+      description: 写明 Epic、变更模块、路径、共享接口、前置任务和解锁条件。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 验收条件
+      description: 逐项列出正常和异常场景、平台、验证入口、所需审批和预期证据。
+    validations:
+      required: true
