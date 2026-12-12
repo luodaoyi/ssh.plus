@@ -1,6 +1,8 @@
-# `ssh.plus` 新方案评估、里程碑排期与逐 PR 执行计划
+# `ssh.plus` Epic 依赖与验收基线
 
-本文档定义 `ssh.plus` 从零到 V1.0 商业化上线的工程评估、8 周日历排期、跨仓库 PR 依赖拓扑与逐项验收门禁。所有勾选项均须凭实跑证据核销。
+当前计划、阶段目标与进度统一在 [GitHub Milestones](https://github.com/luodaoyi/ssh.plus/milestones) 和 [GitHub Issues](https://github.com/luodaoyi/ssh.plus/issues) 维护。下文保留 `PR-01` 至 `PR-18` 作为稳定的 Epic 编号，与实际 GitHub PR 号无关。一个 Epic 可拆成多个子 Issue 和多个 PR。清单用于生成验收条件，执行结果记录到对应 Issue 与 PR，仓库内不重复勾选进度。
+
+任务拆分、接力和关闭条件见[AI 协作约定](AI_GOVERNANCE.md)，检查与放行规则见[验证规范](VALIDATION.md)。第 1、2 节保留立项时的估算，实际日期和范围以 Milestone 及其关联 Issue 为准。
 
 ---
 
@@ -13,7 +15,7 @@
 
 ---
 
-## 2. 八周日历排期总览与后续演进
+## 2. 立项时的排期假设与后续演进
 
 | 周次 | 阶段 | 并行研发主线 | 外部商务与资质并行线 | 阶段出口标志 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -27,7 +29,7 @@
 
 ---
 
-## 3. PR 落地顺序、并行依赖图与人工审批集合
+## 3. Epic 依赖与人工审批范围
 
 ### 落地顺序列表
 
@@ -38,15 +40,15 @@
 ### 依赖与可并行拓扑
 
 * **可直接从各自仓库空主干独立启动的 PR**：`PR-01` 位于 `sshplus-deps` 仓，`PR-03` 位于 `ssh.plus` 仓，`PR-14` 位于 `sshplus-cloud` 仓。这三项在各自仓库内互不等待。
-* **串行前置链**：`PR-02` 等待 `PR-01`；`PR-04` 等待 `PR-02` 与 `PR-03`；`PR-05` 等待 `PR-04`；`PR-06` 等待 `PR-04`。
-* **M1 最大并行扇出波次**：`PR-06` 合入后，`PR-07`、`PR-08`、`PR-09` 与 M2 的 `PR-13` 分别独占 `src/terminal/`、`src/ssh/`、`src/config/` 与 `src/crypto/` 目录，可同时开启 4 路工作树并行开发且零文件冲突。`PR-08` 合入后，`PR-10` 与 `PR-11` 分别独占 `src/sftp/` 与 `src/monitor/` 并行推进。`PR-12` 等待 `PR-07` 至 `PR-11` 全部合入后集成 `src/ui/`。
+* **串行前置链**：`PR-02` 等待 `PR-01`；`PR-04` 等待 `PR-02` 与 `PR-03` 的门禁及预热子任务；`PR-05` 等待 `PR-04`；`PR-06` 等待 `PR-04`。
+* **M1 并行开发**：`PR-06` 的领域接口验收后，`PR-07`、`PR-08`、`PR-09` 与 `PR-13` 可按子 Issue 分配独立工作树。`PR-08` 的会话接口验收后，`PR-10` 与 `PR-11` 可并行推进。共享构建文件和接口先协调写入顺序，`PR-12` 在 `PR-07` 至 `PR-11` 完成后验收工作台集成。
 * **M2 收口波次**：`PR-15` 等待 `PR-14`；`PR-16` 等待 `PR-13` 与 `PR-14`；`PR-17` 等待 `PR-12`、`PR-16` 与 `PR-05`；`PR-18` 等待 `PR-15` 与 `PR-17`。
 * **强制人工审批门禁集合**：`PR-03` 至 `PR-13`、`PR-15` 至 `PR-18`。`PR-06` 与 `PR-11` 都修改 `docs/subsystems/`。凡命中 [AGENTS.md](../AGENTS.md) 第 3 节受保护路径或改变用户界面交互的 PR 均须维护者审核签字后方可合入。
 
 ```mermaid
 flowchart LR
     PR01["PR-01 原生加密与SSH静态库"] --> PR02["PR-02 精简静态 Qt6 QML"]
-    PR03["PR-03 前置熔断守卫与预热"] --> PR04["PR-04 主仓骨架与断网封锁"]
+    PR03["T03-02 门禁与 T03-03 预热"] --> PR04["PR-04 主仓骨架与断网封锁"]
     PR02 --> PR04
     PR04 --> PR05["PR-05 隔离签名与双通道发版"]
     PR04 --> PR06["PR-06 核心领域模型与本地库"]
@@ -77,11 +79,11 @@ flowchart LR
 
 ---
 
-## 4. 逐 PR 执行与三维验收清单
+## 4. Epic 交付与三维验收清单
 
 ### 本地客户端交付责任
 
-以下各项与逐 PR 清单共同验收。场景与判定依据见[本地客户端运行契约](subsystems/local-client.md)，输入规则见[交互规范](UI_SPEC.md)。PR-06 先定义跨模块值类型和事件，后端 PR 提供可独立调用的接口，PR-12 负责绑定和联调。
+以下各项与各 Epic 清单共同验收。场景与判定依据见[本地客户端运行契约](subsystems/local-client.md)，输入规则见[交互规范](UI_SPEC.md)。PR-06 先定义跨模块值类型和事件，后端任务提供可独立调用的接口，PR-12 负责绑定和联调。
 
 | PR | 实现责任 | 必交验收证据 |
 | --- | --- | --- |
@@ -113,10 +115,21 @@ flowchart LR
 * [ ] **Live 验证**：编译最小静态 `QtQuick.Controls.Basic` 窗口程序并在 `QT_QPA_PLATFORM=offscreen` 下渲染一张含 SVG 图标的 PNG 截图，校验像素非全黑且无缺插件告警。
 * [ ] **Perf 验证**：指标为命中 `ccache` 后的依赖重编耗时与最小 QML 静态程序体积；探针记录 CI 步耗时与剥离符号后产物大小；首次冷编译基线约 `45 min`；失败红线为缓存命中重编超过 `12 min` 或最小 QML LTO 产物超过 `45 MiB`。
 
-### PR-03 落地前置确定性物理熔断门禁与沙盒预热脚本
+### PR-03 GitHub 协作、前置门禁与预热环境
+
+按以下顺序建立子 Issue，分别交付及验收。原有门禁与环境预热对应第 2、3 项。PR-04 依赖这两项，后续治理自动化可在具备实际运行样本后独立推进。
+
+| 子任务 | 验收条件 |
+| --- | --- |
+| T03-01 Issue 与 PR 模板 | 从 Milestone 到 Epic、子 Issue、PR 可双向追溯，重复事件不会重复认领。 |
+| T03-02 前置门禁 | 命中保护范围的候选在放行前无编译测试执行，人工合入与执行审批分别可查。 |
+| T03-03 工作区预热 | `setup`、`resume` 可复用同一依赖，独立构建目录与机器资源互斥可验证。 |
+| T03-04 分级验证 | `verify` 与 Actions Checks 记录受测 SHA、分片及产物，取消或缺失分片无法判绿。 |
+| T03-05 合并协调与主干健康 | 基准变化触发集成复核，失败可定位负责人，重复失败关联同一问题。 |
+| T03-06 每日复盘与周报 | 按提交区间去重补跑，报告可追溯到原始事件，规则晋升产生待审 PR。 |
 
 * [ ] **依赖前置**：无，直接从 `ssh.plus` 主干切出，由 Codex 执行，属 `hold:human-signoff` 人工审批门禁项。
-* [ ] **触及文件**：`ssh.plus` 仓内 `.github/workflows/hard-gate.yml`、`.github/scripts/check-protected-paths.mjs`、`.agents/setup`。
+* [ ] **触及文件**：按子任务划分 `.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md`、`.github/workflows/`、`.github/scripts/check-protected-paths.mjs`、`.agents/setup`、`.agents/resume` 与 `.agents/verify`。
 * [ ] **单一变更与可见结果**：建立先于编译测试运行的受保护路径拦截守卫，落地幂等拉取 `sshplus-deps` 的 `.agents/setup` 脚本。
 * [ ] **Unit 验证**：构造覆盖 [AGENTS.md](../AGENTS.md) 第 3 节全部受保护路径与常规路径的 20 组模拟 `git diff` 输入，断言受保护路径 100% 返回拦截状态码且常规路径放行。
 * [ ] **Live 验证**：在预热后的开发环境中连续两次运行 `.agents/setup`，确认第二次幂等跳过已下载组件且退出码为 `0`。
@@ -124,7 +137,7 @@ flowchart LR
 
 ### PR-04 初始化客户端 CMake 骨架、MSIX 与 `.app` 封装及全局 QML 断网封锁
 
-* [ ] **依赖前置**：`PR-02`、`PR-03`，由 Codex 负责 C++/CMake，视觉模型负责初始 `Main.qml`，属人工审批门禁项。
+* [ ] **依赖前置**：`PR-02`、`T03-02`、`T03-03`，由 Codex 负责 C++/CMake，视觉模型负责初始 `Main.qml`，属人工审批门禁项。
 * [ ] **触及文件**：`CMakeLists.txt`、`cmake/`、`src/main.cpp`、`src/app.manifest`、`msix/AppxManifest.xml.in`、`macos/Info.plist.in`、`src/ui/Main.qml`、`tests/test_qml_netblock.cpp`、`.github/workflows/test.yml`、`.github/workflows/ui-preview.yml`。
 * [ ] **单一变更与可见结果**：打通五平台 `qt_add_executable` 与 LTO 链接，Windows 嵌入 `activeCodePage=UTF-8` Manifest 并支持生成声明 `runFullTrust` 的 MSIX 包及 `SSHPLUS_STORE_BUILD` 编译开关，macOS 生成 `.app` Bundle，`QQmlEngine` 注入拒绝一切请求的 `QQmlNetworkAccessManagerFactory`，CI 自动生成亮暗色离屏截图。
 * [ ] **Unit 验证**：运行 `test_qml_netblock` 在 QML 内发起 `XMLHttpRequest` 与远程 `Image` 加载，断言 100% 被 C++ 封锁器同步拒绝且发出零字节外发流量。

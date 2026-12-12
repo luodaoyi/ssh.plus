@@ -4,6 +4,8 @@
 
 ## 1. 动手前必读索引
 
+按 [GitHub 协作约定](docs/AI_GOVERNANCE.md) 从所属仓库的 Issue 核对目标、Milestone、依赖、主责人、写入范围与验收要求。`PR-01` 至 `PR-18` 是 Epic 标识。实施前核对基准 SHA 与已有工作，交接时回填 Issue。按照[验证规范](docs/VALIDATION.md)记录实际受测提交、证据和未执行项。当前进度以 GitHub 为准。
+
 1. **总体架构与四仓物理边界。** 先读 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)，严禁在本仓引入闭源服务端代码、真实凭据或任何签名私钥。
 2. **子系统职责与契约。** 修改任何模块前，先读 [docs/subsystems/README.md](docs/subsystems/README.md) 核实状态流转与接口契约。改变可观测行为、数据格式或失败降级逻辑时，必须在同一 PR 同步更新对应子系统文档，涉及文档变更的 PR 会自动进入人工复核。
 3. **编码与对抗审查标准。** 编写与审查代码必须逐条核对 [docs/code-standards.md](docs/code-standards.md)。

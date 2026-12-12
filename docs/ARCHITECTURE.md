@@ -166,35 +166,29 @@ sequenceDiagram
 
 ---
 
-## 6. AI 全自动仓库治理闭环
+## 6. GitHub 驱动的 AI 协作
 
-依托挂载 `magpie` 池化多模型配额的独立常驻治理节点、仓库内置契约文档与前置确定性安全门禁，建立安全可控的无人值守修复流水线：
+GitHub Milestones 与 Issues 定义阶段、计划和任务归属。Agent 在独立工作区执行任务，GitHub Actions 调度验证，Checks 和 Reviews 记录结果与审批。Magpie 提供模型调用。具体职责与任务接力见[协作约定](AI_GOVERNANCE.md)，运行证据见[验证规范](VALIDATION.md)。下图描述目标流程。
 
 ```mermaid
 flowchart TD
-    Trigger["外部 GitHub Issue / 主干测试失败立案"] --> Triage["1. 只读分诊洗毒 Agent, 隔离不可信输入"]
-    Triage -->|"去重 / 追问日志 / 剥离原始外部指令"| Spec["纯净结构化任务单"]
-    Spec --> Sandbox["2. 预热沙盒 Worktree, .agents/setup 秒级增量构建"]
-
-    subgraph Builder["异构分工实现, 接入 magpie 订阅池容灾"]
-        CodexWorker["C++ 核心 / SSH / 同步 / 构建 -> Codex"]
-        UIWorker["QML 界面布局与样式 -> 前端视觉模型 + Qt Offscreen 截图"]
-    end
-
-    Sandbox --> Builder
-    Builder -->|"红转绿测试 + 更新子系统文档"| BotPR["内部 Bot 提交 PR"]
-    BotPR --> HardGate{"3. 前置确定性路径与符号守卫, 先于构建执行"}
-
-    HardGate -->|"命中加密/更新/权限/配置/构建/治理文档等受保护路径"| HumanHold["挂起 hold:human-signoff 等待维护者审批"]
-    HardGate -->|"纯常规路径"| CI["4. 全平台编译 + QuickTest + ui-preview.yml 视觉对比"]
-    HumanHold -->|"维护者审查放行"| CI
-
-    CI --> AdvReview["5. 异构跨厂商模型对抗审查, 核对 code-standards.md"]
-    AdvReview -->|"发现漏改或竞态"| Builder
-    AdvReview -->|"零阻塞通过且未触碰熔断线"| AutoMerge["自动合并入 main"]
-
-    AutoMerge -->|"每日汇总或稳定版打 Tag"| ReleaseRepo["6. sshplus-releases 云 HSM 签名 + 脱敏双语日志"]
-    ReleaseRepo --> Channels["更新 Daily 通道, 验证稳定后晋升 Stable 通道"]
+    Intake["Issue 分诊或 Milestone 规划"] --> Task["Epic 与子 Issue"]
+    Task --> Worker["领取任务、独立工作区、Draft PR"]
+    Worker --> Gate{"只读范围判定"}
+    Gate -->|受保护| Hold["维护者批准执行"]
+    Gate -->|常规| Checks["分级验证与独立审查"]
+    Hold --> Checks
+    Checks -->|返工| Worker
+    Checks -->|通过| Candidate{"集成候选与批准核对"}
+    Candidate -->|受保护| Manual["维护者人工合入"]
+    Candidate -->|满足自动合并规则| Merge["协调合入"]
+    Manual --> Health["主干验证"]
+    Merge --> Health
+    Health -->|失败| Intake
+    Health -->|达成验收| Done["回填证据并关闭任务"]
+    Health -->|发布条件满足| Release["sshplus-releases 与 GitHub Releases"]
+    Health --> Retro["每日复盘与改进提案"]
+    Retro --> Intake
 ```
 
 ### 6.1 仓库治理五大基础设施
@@ -205,14 +199,9 @@ flowchart TD
 4. **[docs/contributors.md](contributors.md)**。执行 `collaborators_only` 准入、`Look for harm first` 首检与无 CLA 不直接合入外部代码的版权保护规则。
 5. **[LESSONS.md](../LESSONS.md)**。沉淀历史事故根因与结构化拦截规则，该文件自身受人工熔断守卫保护以防持久记忆投毒。
 
-### 6.2 前置确定性物理熔断清单
+### 6.2 前置审批
 
-独立守卫脚本在运行任何编译测试 CI 之前检查 `git diff --name-only`，命中以下任一路径立即拦截自动执行与自动合并，强制转人工审批：
-
-* `src/crypto/**` 与 `src/update/**`，覆盖加密原语、密钥轮换、自更新校验与 `Ed25519` 公钥。
-* `src/ssh/**`、`src/config/**`、`src/sftp/**`、`src/terminal/**`、`src/sync/**` 与 `src/main.cpp`，覆盖主机指纹校验、`Include` 与配置生成、私钥权限、本地编辑器进程拉起、`OSC 52` 剪贴板策略、`QQmlNetworkAccessManagerFactory` 封锁器与网络端点白名单。
-* `.github/**`、`.agents/**`、`**/CMakeLists.txt` 与 `**/*.cmake`，覆盖所有层级的构建脚本、工作流与 `sshplus-deps` 哈希锁定。
-* `AGENTS.md`、`LESSONS.md`、`docs/**` 与 `LICENSE`，防止篡改 Agent 行为准则、审查标准与开源协议。
+受保护范围以 [AGENTS.md 第 3 节](../AGENTS.md) 为准。每次候选变化均先判定范围，命中时暂停内部编译测试 CI 并等待维护者放行。行为变更同步修改 `docs/**` 也会触发审批。放行执行后仍需人工合入。
 
 ---
 

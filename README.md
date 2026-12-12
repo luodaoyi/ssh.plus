@@ -13,7 +13,10 @@
 
 * 产品与技术架构蓝图：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 * 本地客户端运行契约与验收场景：[docs/subsystems/local-client.md](docs/subsystems/local-client.md)
-* 里程碑排期与逐 PR 验收计划：[docs/PLAN.md](docs/PLAN.md)
+* 研发计划与进度：[GitHub Milestones](https://github.com/luodaoyi/ssh.plus/milestones) · [GitHub Issues](https://github.com/luodaoyi/ssh.plus/issues)
+* Epic 依赖与验收基线：[docs/PLAN.md](docs/PLAN.md)
+* AI 任务拆分、接力与复盘：[docs/AI_GOVERNANCE.md](docs/AI_GOVERNANCE.md)
+* 分级验证、审查与发布证据：[docs/VALIDATION.md](docs/VALIDATION.md)
 * 零知识同步协议与二进制规范：[docs/SYNC_PROTOCOL.md](docs/SYNC_PROTOCOL.md)
 * 前端视觉与交互基线规范：[docs/UI_SPEC.md](docs/UI_SPEC.md)
 * 子系统设计契约：[docs/subsystems/README.md](docs/subsystems/README.md)
